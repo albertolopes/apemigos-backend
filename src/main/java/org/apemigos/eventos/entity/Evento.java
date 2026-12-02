@@ -79,4 +79,9 @@ public class Evento {
     @OrderBy("ordem ASC, id ASC")
     @Builder.Default
     private List<EventoCampo> campos = new ArrayList<>();
+
+    @OneToMany(mappedBy = "evento", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("ordem ASC, id ASC")
+    @Builder.Default
+    private List<EventoApoioInstitucional> apoiosInstitucionais = new ArrayList<>();
 }

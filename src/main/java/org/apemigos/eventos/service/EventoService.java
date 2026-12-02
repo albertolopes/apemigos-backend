@@ -66,6 +66,7 @@ public class EventoService {
         if (evento.getStatus() == null) {
             evento.setStatus(EventoStatus.RASCUNHO);
         }
+        replaceApoios(evento, dto.getApoiosInstitucionais());
         return mapper.toDto(eventoRepository.save(evento), false);
     }
 
@@ -74,6 +75,7 @@ public class EventoService {
         Evento evento = eventoRepository.findById(id)
                 .orElseThrow(() -> new ObjectNotFoundException("Evento não encontrado"));
         applyEventoData(evento, dto);
+        replaceApoios(evento, dto.getApoiosInstitucionais());
         return mapper.toDto(eventoRepository.save(evento), false);
     }
 
@@ -124,6 +126,23 @@ public class EventoService {
             evento.setStatus(dto.getStatus());
         }
         validarEvento(evento);
+    }
+
+    private void replaceApoios(Evento evento, List<EventoApoioInstitucionalDTO> apoios) {
+        evento.getApoiosInstitucionais().clear();
+        if (apoios == null) return;
+
+        for (int index = 0; index < apoios.size(); index++) {
+            EventoApoioInstitucionalDTO dto = apoios.get(index);
+            if (dto == null || dto.getNome() == null || dto.getNome().isBlank()) continue;
+            evento.getApoiosInstitucionais().add(EventoApoioInstitucional.builder()
+                    .evento(evento)
+                    .nome(dto.getNome().trim())
+                    .logo(dto.getLogo())
+                    .url(dto.getUrl())
+                    .ordem(index)
+                    .build());
+        }
     }
 
     private EventoPublicoDTO toPublicoPublicado(Evento evento) {

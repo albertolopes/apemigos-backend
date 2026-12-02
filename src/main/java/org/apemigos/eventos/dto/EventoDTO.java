@@ -20,6 +20,8 @@ public class EventoDTO {
     private String apoioInstitucionalNome;
     private String apoioInstitucionalLogo;
     private String apoioInstitucionalUrl;
+    @Builder.Default
+    private List<EventoApoioInstitucionalDTO> apoiosInstitucionais = new ArrayList<>();
     private String local;
     private LocalDateTime dataInicio;
     private LocalDateTime dataFim;

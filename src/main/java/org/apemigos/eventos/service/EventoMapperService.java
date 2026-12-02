@@ -29,6 +29,7 @@ public class EventoMapperService {
                 .apoioInstitucionalNome(evento.getApoioInstitucionalNome())
                 .apoioInstitucionalLogo(evento.getApoioInstitucionalLogo())
                 .apoioInstitucionalUrl(evento.getApoioInstitucionalUrl())
+                .apoiosInstitucionais(evento.getApoiosInstitucionais().stream().map(this::toApoioDto).toList())
                 .local(evento.getLocal())
                 .dataInicio(evento.getDataInicio())
                 .dataFim(evento.getDataFim())
@@ -56,6 +57,7 @@ public class EventoMapperService {
                 .apoioInstitucionalNome(evento.getApoioInstitucionalNome())
                 .apoioInstitucionalLogo(evento.getApoioInstitucionalLogo())
                 .apoioInstitucionalUrl(evento.getApoioInstitucionalUrl())
+                .apoiosInstitucionais(evento.getApoiosInstitucionais().stream().map(this::toApoioDto).toList())
                 .local(evento.getLocal())
                 .dataInicio(evento.getDataInicio())
                 .dataFim(evento.getDataFim())
@@ -82,6 +84,16 @@ public class EventoMapperService {
                 .createdAt(campo.getCreatedAt())
                 .updatedAt(campo.getUpdatedAt())
                 .opcoes(campo.getOpcoes().stream().map(this::toOpcaoDto).toList())
+                .build();
+    }
+
+    public EventoApoioInstitucionalDTO toApoioDto(EventoApoioInstitucional apoio) {
+        return EventoApoioInstitucionalDTO.builder()
+                .id(apoio.getId())
+                .nome(apoio.getNome())
+                .logo(apoio.getLogo())
+                .url(apoio.getUrl())
+                .ordem(apoio.getOrdem())
                 .build();
     }
 
