@@ -1,8 +1,10 @@
 package org.apemigos.eventos.service;
 
 import lombok.RequiredArgsConstructor;
+import org.apemigos.eventos.dto.EventoApoioInstitucionalDTO;
 import org.apemigos.eventos.dto.EventoDTO;
 import org.apemigos.eventos.dto.EventoPublicoDTO;
+import org.apemigos.eventos.entity.EventoApoioInstitucional;
 import org.apemigos.eventos.entity.Evento;
 import org.apemigos.eventos.entity.EventoCampo;
 import org.apemigos.eventos.enums.EventoInscricaoStatus;
