@@ -32,15 +32,18 @@ public class EventoService {
     private final EventoInscricaoRepository inscricaoRepository;
     private final EventoMapperService mapper;
 
+    @Transactional(readOnly = true)
     public Page<EventoDTO> findAdmin(EventoStatus status, String keyword, Pageable pageable) {
         return eventoRepository.findAdmin(status, keyword, pageable).map(evento -> mapper.toDto(evento, false));
     }
 
+    @Transactional(readOnly = true)
     public Page<EventoPublicoDTO> findPublicos(Pageable pageable) {
         return eventoRepository.findAllByStatus(EventoStatus.PUBLICADO, pageable)
                 .map(evento -> mapper.toPublicoDto(evento, List.of(), inscricoesAbertas(evento)));
     }
 
+    @Transactional(readOnly = true)
     public EventoDTO findAdminById(Long id) {
         Evento evento = eventoRepository.findById(id)
                 .orElseThrow(() -> new ObjectNotFoundException("Evento não encontrado"));
@@ -49,12 +52,14 @@ public class EventoService {
         return dto;
     }
 
+    @Transactional(readOnly = true)
     public EventoPublicoDTO findPublicoById(Long id) {
         Evento evento = eventoRepository.findById(id)
                 .orElseThrow(() -> new ObjectNotFoundException("Evento não encontrado"));
         return toPublicoPublicado(evento);
     }
 
+    @Transactional(readOnly = true)
     public EventoPublicoDTO findPublicoBySlug(String slug) {
         Evento evento = eventoRepository.findBySlugIgnoreCase(slug)
                 .orElseThrow(() -> new ObjectNotFoundException("Evento não encontrado"));
