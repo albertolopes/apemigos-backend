@@ -17,6 +17,9 @@ public class EventoDTO {
     private String slug;
     private String descricao;
     private String imagem;
+    private String apoioInstitucionalNome;
+    private String apoioInstitucionalLogo;
+    private String apoioInstitucionalUrl;
     private String local;
     private LocalDateTime dataInicio;
     private LocalDateTime dataFim;

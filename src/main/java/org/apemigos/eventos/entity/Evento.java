@@ -35,6 +35,15 @@ public class Evento {
     @Column(name = "imagem", length = 500)
     private String imagem;
 
+    @Column(name = "apoio_institucional_nome")
+    private String apoioInstitucionalNome;
+
+    @Column(name = "apoio_institucional_logo", length = 500)
+    private String apoioInstitucionalLogo;
+
+    @Column(name = "apoio_institucional_url", length = 1000)
+    private String apoioInstitucionalUrl;
+
     @Column(name = "local")
     private String local;
 

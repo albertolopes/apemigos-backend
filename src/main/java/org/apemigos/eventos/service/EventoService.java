@@ -110,6 +110,9 @@ public class EventoService {
         evento.setTitulo(dto.getTitulo());
         evento.setDescricao(dto.getDescricao());
         evento.setImagem(dto.getImagem());
+        evento.setApoioInstitucionalNome(dto.getApoioInstitucionalNome());
+        evento.setApoioInstitucionalLogo(dto.getApoioInstitucionalLogo());
+        evento.setApoioInstitucionalUrl(dto.getApoioInstitucionalUrl());
         evento.setLocal(dto.getLocal());
         evento.setDataInicio(dto.getDataInicio());
         evento.setDataFim(dto.getDataFim());
